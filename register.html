@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="student-login-page">
+<main class="login-shell" aria-label="Student registration">
+    <section class="login-card register-card">
+        <div class="login-icon" aria-hidden="true">
+            <svg viewBox="0 0 96 96" role="img">
+                <path d="M18 34L48 20l30 14-30 14L18 34z" fill="#1d4ed8"/>
+                <path d="M31 44v14c0 7 8 13 17 13s17-6 17-13V44L48 52 31 44z" fill="#60a5fa"/>
+                <path d="M74 37v22" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="74" cy="66" r="5" fill="#2563eb"/>
+                <path d="M29 76h38" fill="none" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <h1>Student Registration</h1>
+        <div class="login-title-rule" aria-hidden="true"></div>
+
+        <form action="php/register.php" method="POST" class="student-login-form register-form">
+            <label for="name">Full Name</label>
+            <div class="login-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 12a4 4 0 100-8 4 4 0 000 8z" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M4 21a8 8 0 0116 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input id="name" type="text" name="name" placeholder="Enter your full name" autocomplete="name" required>
+            </div>
+
+            <label for="email">Email</label>
+            <div class="login-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <input id="email" type="email" name="email" placeholder="Enter your email" autocomplete="email" required>
+            </div>
+
+            <label for="department">Department</label>
+            <div class="login-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 20V8l8-4 8 4v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M9 20v-6h6v6M3 20h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input id="department" type="text" name="department" placeholder="Enter your department" required>
+            </div>
+
+            <label for="password">Password</label>
+            <div class="login-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input id="password" type="password" name="password" placeholder="Create a password" autocomplete="new-password" required>
+            </div>
+
+            <button class="login-submit" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                Create Account
+            </button>
+        </form>
+
+        <footer class="login-footer">
+            <p>Already have an account?</p>
+            <a href="index.html">Go to Login</a>
+        </footer>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Leave Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="student-login-page">
+<main class="login-shell" aria-label="Student login">
+    <section class="login-card">
+        <div class="login-icon" aria-hidden="true">
+            <svg viewBox="0 0 96 96" role="img">
+                <path d="M18 34L48 20l30 14-30 14L18 34z" fill="#1d4ed8"/>
+                <path d="M31 44v14c0 7 8 13 17 13s17-6 17-13V44L48 52 31 44z" fill="#60a5fa"/>
+                <path d="M74 37v22" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="74" cy="66" r="5" fill="#2563eb"/>
+                <path d="M29 76h38" fill="none" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <h1 data-login-title>Student Leave Management</h1>
+        <div class="login-title-rule" aria-hidden="true"></div>
+
+        <form action="php/login.php" method="POST" class="student-login-form">
+            <input type="hidden" name="role" value="student" data-role-input>
+
+            <div class="login-error" id="loginError" style="display:none;margin-bottom:12px;padding:10px;border-radius:8px;background:#fff1f2;color:#9f1239;border:1px solid #fecaca">Invalid credentials. Please try again.</div>
+
+            <div class="role-buttons" aria-label="Select login role">
+                <button class="role-button active" type="button" data-role-button="student">
+                    Student
+                </button>
+                <button class="role-button" type="button" data-role-button="faculty">
+                    Faculty
+                </button>
+            </div>
+
+            <label for="email" data-email-label>Student Email / ID</label>
+            <div class="login-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <input id="email" type="text" name="email" placeholder="Enter your student email or ID" autocomplete="username" required data-email-input>
+            </div>
+
+            <label for="password">Password</label>
+            <div class="login-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input id="password" type="password" name="password" placeholder="Enter your password" required>
+                <button class="password-toggle" type="button" aria-label="Show password" data-password-toggle>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div style="text-align:right;margin-top:8px;margin-bottom:16px;">
+                <a href="change_password.html" style="color:#2563eb;text-decoration:none;font-weight:500;font-size:13px">Change Password?</a>
+            </div>
+
+            <button class="login-submit" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 17l5-5-5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M15 12H3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M14 4h4a3 3 0 013 3v10a3 3 0 01-3 3h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <span data-submit-text>Login as Student</span>
+            </button>
+        </form>
+
+        <footer class="login-footer">
+            <p>Don't have an account?
+                Contact administrator: <a href="tel:9786543210">9786543210</a></p>
+        </footer>
+    </section>
+</main>
+
+<script>
+    const toggle = document.querySelector('[data-password-toggle]');
+    const password = document.querySelector('#password');
+    const roleInput = document.querySelector('[data-role-input]');
+    const title = document.querySelector('[data-login-title]');
+    const emailLabel = document.querySelector('[data-email-label]');
+    const emailInput = document.querySelector('[data-email-input]');
+    const submitText = document.querySelector('[data-submit-text]');
+    const roleButtons = document.querySelectorAll('[data-role-button]');
+
+    const roleCopy = {
+        student: {
+            title: 'Student Leave Management',
+            label: 'Student Email / ID',
+            placeholder: 'Enter your student email or ID',
+            submit: 'Login as Student'
+        },
+        faculty: {
+            title: 'Faculty Leave Management',
+            label: 'Faculty Email',
+            placeholder: 'Enter your faculty email',
+            submit: 'Login as Faculty'
+        }
+    };
+
+    toggle.addEventListener('click', () => {
+        const showing = password.type === 'text';
+        password.type = showing ? 'password' : 'text';
+        toggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    });
+
+    roleButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const role = button.dataset.roleButton;
+            const copy = roleCopy[role];
+
+            roleInput.value = role;
+            title.textContent = copy.title;
+            emailLabel.textContent = copy.label;
+            emailInput.placeholder = copy.placeholder;
+            submitText.textContent = copy.submit;
+
+            roleButtons.forEach((item) => {
+                item.classList.toggle('active', item === button);
+            });
+        });
+    });
+
+    // show error if ?error=1
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('error') === '1') {
+        const err = document.getElementById('loginError');
+        if (err) err.style.display = 'block';
+    }
+</script>
+</body>
+</html>

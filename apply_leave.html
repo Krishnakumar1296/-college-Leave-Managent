@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Apply Leave</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>Leave Application Form</h2>
+
+<form action="php/apply_leave.php" method="POST">
+
+    <div class="form-row">
+        <label>Student ID:</label>
+        <input type="number" name="student_id" required>
+    </div>
+
+    <div class="form-row">
+        <label>Department:</label>
+        <select id="department" name="department" required>
+            <option value="">-- Select Department --</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+        </select>
+    </div>
+
+    <div class="form-row">
+        <label>Select Faculty:</label>
+        <select name="faculty_id" id="faculty" required>
+            <option value="">-- Select Faculty --</option>
+        </select>
+    </div>
+
+    <div class="form-row">
+        <label>From Date:</label>
+        <input type="date" name="from_date" required>
+    </div>
+
+    <div class="form-row">
+        <label>To Date:</label>
+        <input type="date" name="to_date" required>
+    </div>
+
+    <div class="form-row">
+        <label>Reason:</label>
+        <textarea name="reason" required></textarea>
+    </div>
+
+    <div class="form-row">
+        <button class="btn" type="submit">Apply Leave</button>
+    </div>
+
+</form>
+
+</div>
+
+<script>
+document.getElementById("department").addEventListener("change", function() {
+
+    let dept = this.value;
+    let faculty = document.getElementById("faculty");
+
+    faculty.innerHTML =
+        '<option value="">-- Select Faculty --</option>';
+
+    if(dept === "CSE"){
+        faculty.innerHTML +=
+        '<option value="2">Priya Madam</option>';
+
+        faculty.innerHTML +=
+        '<option value="3">Kumar Sir</option>';
+    }
+
+    else if(dept === "ECE"){
+        faculty.innerHTML +=
+        '<option value="4">Raj Sir</option>';
+    }
+
+    else if(dept === "EEE"){
+        faculty.innerHTML +=
+        '<option value="5">Devi Madam</option>';
+    }
+});
+</script>
+
+</body>
+</html>
